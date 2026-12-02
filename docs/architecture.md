@@ -95,6 +95,7 @@ ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}
 - UTC 执行时间：每天 `16:00`；
 - 北京时间：每天 `00:00`（次日）；
 - Runner：`ubuntu-latest`；
+- 检出 Action：`actions/checkout` v7.0.1（Node.js 24，固定到完整提交 SHA）；
 - Job 超时：`5` 分钟；
 - 权限：`contents: write`；
 - 支持在 Actions 页面手动触发；
@@ -143,17 +144,16 @@ Typing SVG 位于 `assets`，不经过工作流生成。README 中的 URL 使用
 
 奖杯服务没有稳定的官方公共端点，因此生成阶段依次尝试多个镜像：
 
-1. `trophygithubreadmelang.cybee.dpdns.org`；
-2. `trophy.benkou.dev`；
-3. `github-trophies.devomb.com`。
+1. `trophy.ryglcloud.net`；
+2. `github-trophies.devomb.com`。
 
 下载逻辑包含以下保护：
 
 - 连接超时和总超时；
 - 单个镜像自动重试；
 - 只接受包含 `<svg` 的响应；
-- 当前镜像失败后自动切换下一个镜像；
-- 所有镜像失败时终止工作流，不提交无效文件。
+- 当前镜像失败后记录镜像和主题，并自动切换到下一个镜像；
+- 两种主题均下载成功后才写入 SVG；任一主题用尽镜像仍失败时，终止工作流并保留旧图。
 
 奖杯当前显示一行四列，过滤未知等级，并分别使用 `flat` 和 `juicyfresh` 主题。
 

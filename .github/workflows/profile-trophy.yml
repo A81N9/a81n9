@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: generate github-profile-trophy.svg
         shell: bash
@@ -24,34 +24,33 @@ jobs:
           set -euo pipefail
           download_trophy() {
             local theme="$1"
-            local output="$2"
             local query="?username=${{ github.repository_owner }}&row=1&column=4&theme=${theme}&rank=-%3F&margin-w=20"
             local mirrors=(
-              "https://trophygithubreadmelang.cybee.dpdns.org/"
-              "https://trophy.benkou.dev/"
+              "https://trophy.ryglcloud.net/"
               "https://github-trophies.devomb.com/"
             )
+            local mirror svg
 
             for mirror in "${mirrors[@]}"; do
-              local temporary_file
-              temporary_file="$(mktemp "${RUNNER_TEMP}/trophy.XXXXXX.svg")"
-
-              if curl --fail --location --silent --show-error \
-                --connect-timeout 10 --max-time 45 --retry 2 \
-                "${mirror}${query}" --output "${temporary_file}" \
-                && grep -q '<svg' "${temporary_file}"; then
-                mv "${temporary_file}" "${output}"
+              printf 'Downloading Trophy theme %s from %s\n' "$theme" "$mirror" >&2
+              if svg="$(curl --fail --location --silent --show-error \
+                --connect-timeout 10 --max-time 25 --retry 1 "${mirror}${query}")" \
+                && grep -q '<svg[[:space:]>]' <<< "$svg"; then
+                printf '%s\n' "$svg"
                 return 0
               fi
 
-              rm -f "${temporary_file}"
+              printf 'Mirror %s did not return a usable SVG for theme %s\n' "$mirror" "$theme" >&2
             done
 
+            printf 'All Trophy mirrors failed for theme %s\n' "$theme" >&2
             return 1
           }
 
-          download_trophy flat profile-trophy/github-profile-trophy.svg
-          download_trophy juicyfresh profile-trophy/github-profile-trophy-dark.svg
+          light_svg="$(download_trophy flat)"
+          dark_svg="$(download_trophy juicyfresh)"
+          printf '%s\n' "$light_svg" > profile-trophy/github-profile-trophy.svg
+          printf '%s\n' "$dark_svg" > profile-trophy/github-profile-trophy-dark.svg
 
       - name: update cache version
         shell: bash
