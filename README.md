@@ -21,11 +21,11 @@
   <picture>
     <source
       media="(prefers-color-scheme: light)"
-      srcset="./profile-trophy/github-profile-trophy.svg?v=52416446201-1" />
+      srcset="./profile-trophy/github-profile-trophy.svg?v=52622649663-1" />
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="./profile-trophy/github-profile-trophy-dark.svg?v=52416446201-1" />
-    <img alt="a81n9 GitHub profile trophies" src="./profile-trophy/github-profile-trophy.svg?v=52416446201-1" />
+      srcset="./profile-trophy/github-profile-trophy-dark.svg?v=52622649663-1" />
+    <img alt="a81n9 GitHub profile trophies" src="./profile-trophy/github-profile-trophy.svg?v=52622649663-1" />
   </picture>
 </div>
 
