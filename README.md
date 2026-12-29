@@ -1,18 +1,18 @@
 <!-- https://github.com/DenverCoder1/readme-typing-svg 打字特效 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/assets/typing.svg?v=1" />
-    <source media="(prefers-color-scheme: dark)" srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/assets/typing-dark.svg?v=1" />
-    <img alt="a81n9" src="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/assets/typing.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/typing.svg?v=1" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg?v=1" />
+    <img alt="a81n9" src="./assets/typing.svg?v=1" />
   </picture>
 </p>
 
 <!-- https://github.com/DenverCoder1/github-readme-streak-stats 连续提交代码天数记录 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-streak-stats/github-readme-streak-stats.svg?v=52416825760-1" />
-    <source media="(prefers-color-scheme: dark)" srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-streak-stats/github-readme-streak-stats-dark.svg?v=52416825760-1" />
-    <img alt="a81n9 GitHub streak stats" src="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-streak-stats/github-readme-streak-stats.svg?v=52416825760-1" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-streak-stats/github-readme-streak-stats.svg?v=52416825760-1" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-streak-stats/github-readme-streak-stats-dark.svg?v=52416825760-1" />
+    <img alt="a81n9 GitHub streak stats" src="./profile-streak-stats/github-readme-streak-stats.svg?v=52416825760-1" />
   </picture>
 </p>
 
@@ -21,11 +21,11 @@
   <picture>
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-trophy/github-profile-trophy.svg?v=52416446201-1" />
+      srcset="./profile-trophy/github-profile-trophy.svg?v=52416446201-1" />
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-trophy/github-profile-trophy-dark.svg?v=52416446201-1" />
-    <img alt="a81n9 GitHub profile trophies" src="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-trophy/github-profile-trophy.svg?v=52416446201-1" />
+      srcset="./profile-trophy/github-profile-trophy-dark.svg?v=52416446201-1" />
+    <img alt="a81n9 GitHub profile trophies" src="./profile-trophy/github-profile-trophy.svg?v=52416446201-1" />
   </picture>
 </div>
 
@@ -34,10 +34,10 @@
   <picture>
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-snake-contrib/github-contribution-grid-snake.svg?v=52415860348-1" />
+      srcset="./profile-snake-contrib/github-contribution-grid-snake.svg?v=52415860348-1" />
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-snake-contrib/github-contribution-grid-snake-dark.svg?v=52415860348-1" />
-    <img alt="a81n9 contribution snake" src="https://ghfast.top/https://raw.githubusercontent.com/a81n9/a81n9/main/profile-snake-contrib/github-contribution-grid-snake.svg?v=52415860348-1" />
+      srcset="./profile-snake-contrib/github-contribution-grid-snake-dark.svg?v=52415860348-1" />
+    <img alt="a81n9 contribution snake" src="./profile-snake-contrib/github-contribution-grid-snake.svg?v=52415860348-1" />
   </picture>
 </p>

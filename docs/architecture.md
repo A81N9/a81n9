@@ -11,7 +11,7 @@
 
 动态内容由 GitHub Actions 每日生成并提交到 `main` 分支。README 只引用仓库中已经生成的 SVG，避免用户打开主页时直接依赖第三方动态渲染服务。
 
-所有图片通过 `ghfast.top` 代理访问，以改善中国大陆网络环境下 GitHub Raw 资源的可用性。动态图片 URL 同时携带自动变化的版本参数，用于规避 CDN、GitHub 图片代理和浏览器缓存。
+所有图片均使用仓库内相对路径，由 GitHub 解析资源地址，不依赖第三方代理。图片能否加载仍取决于访问者所在网络对 GitHub 实际资源地址的可达性。动态图片 URL 携带自动变化的版本参数，用于规避 CDN、GitHub 图片代理和浏览器缓存。
 
 ## 2. 设计原则
 
@@ -75,7 +75,7 @@ flowchart LR
   D --> E[提交 SVG 与 README]
   E --> F[pull --rebase 同步并发更新]
   F --> G[推送到 main]
-  G --> H[ghfast.top 读取 GitHub Raw]
+  G --> H[GitHub 解析 README 相对路径]
   H --> I[GitHub 个人主页展示]
 ```
 
@@ -177,18 +177,15 @@ README 使用 `<picture>` 和 `prefers-color-scheme` 自动适配 GitHub 的明�
 </picture>
 ```
 
-代理 URL 的结构为：
+图片引用以仓库根目录中的 `README.md` 为基准，格式为：
 
 ```text
-https://ghfast.top/https://raw.githubusercontent.com/
-  a81n9/a81n9/main/<RESOURCE_PATH>?v=<CACHE_VERSION>
+./<RESOURCE_PATH>?v=<CACHE_VERSION>
 ```
 
 其中：
 
-- `ghfast.top/` 是代理前缀；
-- `raw.githubusercontent.com/.../main/` 是 GitHub Raw 源地址；
-- `<RESOURCE_PATH>` 必须与仓库内文件路径完全一致；
+- `<RESOURCE_PATH>` 必须与仓库内文件路径完全一致，包括大小写；
 - `v` 只用于改变缓存键，不参与 SVG 内容生成。
 
 不要删除 `<img>` 回退元素。部分 Markdown 渲染器不支持 `<source>` 时，仍会使用 `<img>`。
@@ -232,11 +229,10 @@ pnpm run push -- "提交说明"
 
 1. 仓库内目标 SVG 是否存在；
 2. README URL 中的目录和文件名是否正确；
-3. GitHub Raw 原始地址能否访问；
-4. `ghfast.top` 是否可用；
-5. URL 的 `v` 是否已随最近一次运行更新。
+3. 动态图片 URL 的 `v` 是否已随最近一次运行更新；
+4. 在受影响的网络中打开 GitHub 个人主页，切换浅色和深色主题，使用浏览器开发者工具查看失败图片的实际请求地址和错误。
 
-代理不可用时，仓库中的 SVG 不会丢失，只是 README 的代理展示链路暂时不可用。
+GitHub 主页能打开不代表图片请求也能成功。可使用中国大陆家宽、手机流量及海外网络分别验证个人主页上的实际显示效果。
 
 ### 工作流没有每日运行
 
