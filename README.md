@@ -10,9 +10,9 @@
 <!-- https://github.com/DenverCoder1/github-readme-streak-stats 连续提交代码天数记录 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./profile-streak-stats/github-readme-streak-stats.svg?v=52622821429-1" />
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-streak-stats/github-readme-streak-stats-dark.svg?v=52622821429-1" />
-    <img alt="a81n9 GitHub streak stats" src="./profile-streak-stats/github-readme-streak-stats.svg?v=52622821429-1" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-streak-stats/github-readme-streak-stats.svg?v=52846647016-1" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-streak-stats/github-readme-streak-stats-dark.svg?v=52846647016-1" />
+    <img alt="a81n9 GitHub streak stats" src="./profile-streak-stats/github-readme-streak-stats.svg?v=52846647016-1" />
   </picture>
 </p>
 
