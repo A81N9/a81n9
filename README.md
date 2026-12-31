@@ -34,10 +34,10 @@
   <picture>
     <source
       media="(prefers-color-scheme: light)"
-      srcset="./profile-snake-contrib/github-contribution-grid-snake.svg?v=52845864275-1" />
+      srcset="./profile-snake-contrib/github-contribution-grid-snake.svg?v=53042275693-1" />
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="./profile-snake-contrib/github-contribution-grid-snake-dark.svg?v=52845864275-1" />
-    <img alt="a81n9 contribution snake" src="./profile-snake-contrib/github-contribution-grid-snake.svg?v=52845864275-1" />
+      srcset="./profile-snake-contrib/github-contribution-grid-snake-dark.svg?v=53042275693-1" />
+    <img alt="a81n9 contribution snake" src="./profile-snake-contrib/github-contribution-grid-snake.svg?v=53042275693-1" />
   </picture>
 </p>
